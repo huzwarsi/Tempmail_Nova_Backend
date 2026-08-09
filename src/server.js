@@ -36,8 +36,11 @@ const apiV1Routes = require('./routes/apiV1Routes');
 const analyticsRoutes = require('./routes/analyticsRoutes');
 const smtpRoutes = require('./routes/smtpRoutes'); // ← Haraka bridge
 
-// Initialize Express App
 const app = express();
+
+// Trust proxy — required when running behind Nginx/Cloudflare/etc.
+app.set('trust proxy', 1);
+
 const server = http.createServer(app);
 
 // Connect to MongoDB
